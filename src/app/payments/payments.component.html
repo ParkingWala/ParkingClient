@@ -1,0 +1,57 @@
+<div class="container mt-4">
+  <h2 class="mb-4">Payments</h2>
+
+  <div *ngIf="loading" class="alert alert-info">Loading payments...</div>
+  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+  <table
+    *ngIf="!loading && payments.length > 0"
+    class="table table-striped table-bordered"
+  >
+    <thead class="table-dark">
+      <tr>
+        <th>Booking ID</th>
+        <th>Slot</th>
+        <th>User</th>
+        <th>Amount (₹)</th>
+        <th>Status</th>
+        <th>Created At</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of payments">
+        <td>{{ p.bookingId }}</td>
+        <td>{{ p.slotId }}</td>
+        <td>{{ p.userId }}</td>
+        <td>{{ p.amount / 100 }}</td>
+        <td>
+          <span class="badge bg-success" *ngIf="p.status === 'COMPLETED'">{{
+            p.status
+          }}</span>
+          <span
+            class="badge bg-warning text-dark"
+            *ngIf="p.status === 'PAYMENT_PENDING'"
+            >{{ p.status }}</span
+          >
+          <span class="badge bg-danger" *ngIf="p.status === 'FAILED'">{{
+            p.status
+          }}</span>
+          <span
+            *ngIf="
+              p.status !== 'COMPLETED' &&
+              p.status !== 'FAILED' &&
+              p.status !== 'PAYMENT_PENDING'
+            "
+          >
+            {{ p.status }}
+          </span>
+        </td>
+        <td>{{ p.createdAt | date : "short" }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!loading && payments.length === 0" class="alert alert-secondary">
+    No payments found.
+  </div>
+</div>

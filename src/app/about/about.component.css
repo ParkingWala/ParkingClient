@@ -1,0 +1,8 @@
+.card {
+    border-radius: 10px;
+}
+
+.list-group-item {
+    border: none;
+    padding-left: 0;
+}
